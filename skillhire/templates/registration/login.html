@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- FULL PAGE BACKGROUND -->
+<div class="w-100 d-flex align-items-center justify-content-center"
+     style="min-height:60vh; background:#888888 center/cover no-repeat;">
+
+
+  <!-- ENLARGED GLASS LOGIN CARD -->
+  <div class="card border-0 shadow-lg px-4 py-5 mx-3"
+       style="max-width: 450px; width: 100%; border-radius: 20px; background: rgba(255,255,255,0.15); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+
+    <!-- TITLE -->
+    <div class="text-center mb-4">
+      <h3 class="fw-bold text-light mb-1">
+        Login to <span class="text-warning">SkillHire</span>
+      </h3>
+      <p class="text-light opacity-75 mb-0">
+        Welcome back, continue your journey
+      </p>
+    </div>
+
+    <!-- FORM -->
+   <div class="card-body text-light px-4 py-3"
+     style="min-height: 220px;">
+
+  <form method="post" class="fs-6">
+
+    {% csrf_token %}
+
+    <!-- FORM FIELDS -->
+    <div class="mb-3">
+      {{ form.as_p }}
+    </div>
+
+    <!-- BUTTON -->
+    <div class="d-grid mt-3 mt-2rem">
+      <button type="submit"
+              class="btn btn-warning fw-bold rounded-pill py-2 fs-5">
+        Login
+      </button>
+    </div>
+
+  </form>
+</div>
+
+      <p class="text-center fs-5 mt-4 mb-0 opacity-75">
+        Don’t have an account?
+        <a href="{% url 'register' %}" class="text-warning fw-semibold text-decoration-none">
+          Register
+        </a>
+      </p>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

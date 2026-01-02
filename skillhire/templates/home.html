@@ -1,0 +1,373 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container my-5">
+
+  <!-- ================= HERO ================= -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">
+      Welcome to <span class="text-warning">SkillHire</span>
+    </h2>
+    <p class="text-muted">
+      Explore jobs & courses created by professionals
+    </p>
+  </div>
+
+  <!-- ================= SEARCH ================= -->
+  <form method="get" class="d-flex justify-content-center mb-5">
+    <input type="search"
+           name="q"
+           class="form-control w-50 me-2"
+           placeholder="Search jobs or courses…">
+    <button class="btn btn-warning fw-semibold">
+      Search
+    </button>
+  </form>
+
+  <!-- ================= LIVE STATS ================= -->
+  <div class="row text-center mb-5">
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm py-4">
+        <h3 class="fw-bold text-warning">
+          {{ jobs_count|default:"0" }}+
+        </h3>
+        <p class="small text-muted mb-0">Jobs Posted</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm py-4">
+        <h3 class="fw-bold text-warning">
+          {{ courses_count|default:"0" }}+
+        </h3>
+        <p class="small text-muted mb-0">Courses Available</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm py-4">
+        <h3 class="fw-bold text-warning">
+          {{ users_count|default:"0" }}+
+        </h3>
+        <p class="small text-muted mb-0">Registered Users</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= LATEST HIGHLIGHTS ================= -->
+  <div class="mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="fw-semibold">🆕 Latest Highlights</h4>
+      <span class="badge bg-warning text-dark">Updated Today</span>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+               class="card-img-top"
+               style="height:160px;object-fit:cover;">
+          <div class="card-body">
+            <h6 class="fw-bold">🔥 Hiring Python Developers</h6>
+            <p class="small text-muted">
+              Django & backend roles in demand.
+            </p>
+            <span class="badge bg-success">Job Update</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2"
+               class="card-img-top"
+               style="height:160px;object-fit:cover;">
+          <div class="card-body">
+            <h6 class="fw-bold">📚 New DevOps Course</h6>
+            <p class="small text-muted">
+              AWS + Docker + CI/CD
+            </p>
+            <span class="badge bg-primary">Course</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978"
+               class="card-img-top"
+               style="height:160px;object-fit:cover;">
+          <div class="card-body">
+            <h6 class="fw-bold">📄 Resume Tips</h6>
+            <p class="small text-muted">
+              Build industry-ready resumes.
+            </p>
+            <span class="badge bg-info text-dark">Career</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+               class="card-img-top"
+               style="height:160px;object-fit:cover;">
+          <div class="card-body">
+            <h6 class="fw-bold">⚡ Trending Skills 2026</h6>
+            <p class="small text-muted">
+              AI, Cloud & Python dominate.
+            </p>
+            <span class="badge bg-dark">Trending</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+               class="card-img-top"
+               style="height:160px;object-fit:cover;">
+          <div class="card-body">
+            <h6 class="fw-bold">🔥 Hiring Python Developers</h6>
+            <p class="small text-muted">
+              Django & backend roles in demand.
+            </p>
+            <span class="badge bg-success">Job Update</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+               class="card-img-top"
+               style="height:160px;object-fit:cover;">
+          <div class="card-body">
+            <h6 class="fw-bold">🔥 Hiring Python Developers</h6>
+            <p class="small text-muted">
+              Django & backend roles in demand.
+            </p>
+            <span class="badge bg-success">Job Update</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+               class="card-img-top"
+               style="height:160px;object-fit:cover;">
+          <div class="card-body">
+            <h6 class="fw-bold">🔥 Hiring Python Developers</h6>
+            <p class="small text-muted">
+              Django & backend roles in demand.
+            </p>
+            <span class="badge bg-success">Job Update</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+               class="card-img-top"
+               style="height:160px;object-fit:cover;">
+          <div class="card-body">
+            <h6 class="fw-bold">🔥 Hiring Python Developers</h6>
+            <p class="small text-muted">
+              Django & backend roles in demand.
+            </p>
+            <span class="badge bg-success">Job Update</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+               class="card-img-top"
+               style="height:160px;object-fit:cover;">
+          <div class="card-body">
+            <h6 class="fw-bold">🔥 Hiring Python Developers</h6>
+            <p class="small text-muted">
+              Django & backend roles in demand.
+            </p>
+            <span class="badge bg-success">Job Update</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+               class="card-img-top"
+               style="height:160px;object-fit:cover;">
+          <div class="card-body">
+            <h6 class="fw-bold">🔥 Hiring Python Developers</h6>
+            <p class="small text-muted">
+              Django & backend roles in demand.
+            </p>
+            <span class="badge bg-success">Job Update</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+               class="card-img-top"
+               style="height:160px;object-fit:cover;">
+          <div class="card-body">
+            <h6 class="fw-bold">🔥 Hiring Python Developers</h6>
+            <p class="small text-muted">
+              Django & backend roles in demand.
+            </p>
+            <span class="badge bg-success">Job Update</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+               class="card-img-top"
+               style="height:160px;object-fit:cover;">
+          <div class="card-body">
+            <h6 class="fw-bold">🔥 Hiring Python Developers</h6>
+            <p class="small text-muted">
+              Django & backend roles in demand.
+            </p>
+            <span class="badge bg-success">Job Update</span>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+
+  <!-- ================= JOBS ================= -->
+  <h4 class="fw-semibold mb-3">💼 Latest Jobs</h4>
+
+  <div class="row g-4 mb-5">
+    {% for job in jobs %}
+    <div class="col-md-4 col-lg-3">
+
+      <div class="card border-0 shadow-sm h-100">
+
+        {% if job.image %}
+        <img src="{{ job.image.url }}"
+             class="card-img-top"
+             style="height:150px; object-fit:cover;">
+        {% endif %}
+
+        <div class="card-body">
+          <h6 class="fw-bold">{{ job.title }}</h6>
+          <p class="small text-muted">
+            {{ job.description|truncatewords:12 }}
+          </p>
+          <p class="fw-bold text-success">₹ {{ job.salary }}</p>
+
+          {% if user.is_authenticated and user == job.owner %}
+            <div class="d-flex gap-2">
+              <a href="/jobs/edit/{{ job.id }}/"
+                 class="btn btn-sm btn-outline-warning">Edit</a>
+              <a href="/jobs/delete/{{ job.id }}/"
+                 class="btn btn-sm btn-outline-danger">Delete</a>
+            </div>
+          {% else %}
+            <span class="badge bg-secondary">View Only</span>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+    {% empty %}
+      <p class="text-muted">No jobs available.</p>
+    {% endfor %}
+  </div>
+
+  <!-- ================= COURSES ================= -->
+  <h4 class="fw-semibold mb-3">🎓 Courses</h4>
+
+  <div class="row g-4 mb-5">
+    {% for course in courses %}
+    <div class="col-md-4 col-lg-3">
+
+      <div class="card border-0 shadow-sm h-100">
+
+        {% if course.image %}
+        <img src="{{ course.image.url }}"
+             class="card-img-top"
+             style="height:150px; object-fit:cover;">
+        {% endif %}
+
+        <div class="card-body">
+          <h6 class="fw-bold">{{ course.title }}</h6>
+          <p class="small text-muted">
+            {{ course.description|truncatewords:12 }}
+          </p>
+          <p class="fw-bold text-success">₹ {{ course.fee }}</p>
+
+          {% if user.is_authenticated and user == course.owner %}
+            <div class="d-flex gap-2">
+              <a href="/courses/edit/{{ course.id }}/"
+                 class="btn btn-sm btn-outline-warning">Edit</a>
+              <a href="/courses/delete/{{ course.id }}/"
+                 class="btn btn-sm btn-outline-danger">Delete</a>
+            </div>
+          {% else %}
+            <span class="badge bg-secondary">View Only</span>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+    {% empty %}
+      <p class="text-muted">No courses available.</p>
+    {% endfor %}
+  </div>
+
+  <!-- ================= ADMIN ANALYTICS ================= -->
+  {% if user.is_staff %}
+  <div class="my-5">
+    <h4 class="fw-bold mb-3">📊 Admin Analytics</h4>
+
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-center py-4">
+          <h5 class="fw-bold text-primary">{{ jobs_count|default:"0" }}</h5>
+          <p class="small text-muted">Jobs</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-center py-4">
+          <h5 class="fw-bold text-primary">{{ courses_count|default:"0" }}</h5>
+          <p class="small text-muted">Courses</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-center py-4">
+          <h5 class="fw-bold text-primary">{{ users_count|default:"0" }}</h5>
+          <p class="small text-muted">Users</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-center py-4">
+          <h5 class="fw-bold text-primary">OK</h5>
+          <p class="small text-muted">System</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+
+{% endblock %}

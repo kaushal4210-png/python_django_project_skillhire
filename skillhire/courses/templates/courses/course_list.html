@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container my-4">
+
+  <!-- PAGE HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold">
+      🎓 Available Courses
+    </h3>
+
+    {% if user.is_authenticated %}
+    <a href="/courses/create/"
+       class="btn btn-warning fw-semibold">
+      + Add Course
+    </a>
+    {% endif %}
+  </div>
+
+  <!-- COURSES GRID -->
+  <div class="row g-4">
+
+    {% for course in courses %}
+    <div class="col-sm-6 col-md-4 col-lg-3">
+
+      <!-- COURSE CARD -->
+      <div class="card h-100 border-0 shadow-sm course-card">
+
+        <!-- IMAGE -->
+        {% if course.image %}
+        <div class="overflow-hidden">
+          <img src="{{ course.image.url }}"
+               class="w-100"
+               style="height:160px; object-fit:cover;"
+               alt="{{ course.title }}">
+        </div>
+        {% endif %}
+
+        <!-- BODY -->
+        <div class="card-body d-flex flex-column">
+
+          <h5 class="fw-semibold mb-1">
+            {{ course.title }}
+          </h5>
+
+          <p class="small text-muted mb-2">
+            {{ course.description|truncatewords:15 }}
+          </p>
+
+          <p class="fw-bold text-success mb-3">
+            💰 ₹ {{ course.fee }}
+          </p>
+
+          <!-- ACTIONS -->
+          <div class="mt-auto">
+
+            <a href="/courses/{{ course.id }}/"
+               class="btn btn-primary btn-sm w-100 mb-2">
+              View Details
+            </a>
+
+            {% if user == course.owner %}
+            <div class="d-flex gap-2">
+              <a href="/courses/edit/{{ course.id }}/"
+                 class="btn btn-outline-secondary btn-sm w-50">
+                Edit
+              </a>
+              <a href="/courses/delete/{{ course.id }}/"
+                 class="btn btn-outline-danger btn-sm w-50">
+                Delete
+              </a>
+            </div>
+            {% endif %}
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    {% empty %}
+      <div class="col-12 text-center text-muted">
+        No courses available right now.
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+<!-- HOVER EFFECT (SAME AS JOBS) -->
+<style>
+.course-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+</style>
+
+{% endblock %}

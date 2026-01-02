@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- PAGE BACKGROUND -->
+<div class="min-vh-100 py-5"
+     style="
+       background:
+       radial-gradient(1200px 600px at 10% 10%, rgba(56,189,248,0.12), transparent 40%),
+       radial-gradient(800px 500px at 90% 20%, rgba(168,85,247,0.12), transparent 40%),
+       linear-gradient(135deg, #020617, #0b1220, #020617);
+     ">
+
+
+  <div class="container">
+
+    <!-- PAGE HEADER -->
+    <div class="mb-4 text-light">
+      <h3 class="fw-bold">
+        🎓 Create / Edit Course
+      </h3>
+      <p class="small opacity-75 mb-0">
+        Add course details for students and professionals
+      </p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-10 col-lg-8">
+
+        <!-- COURSE FORM CARD -->
+        <div class="card border-0 shadow-lg">
+
+          <div class="card-body p-4">
+
+            <form method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+
+              <!-- FORM FIELDS (UNCHANGED BACKEND LOGIC) -->
+              <div class="mb-4">
+                {{ form.as_p }}
+              </div>
+
+              <!-- ACTIONS -->
+              <div class="d-flex justify-content-end gap-2">
+
+                <a href="/courses/"
+                   class="btn btn-outline-secondary">
+                  Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn btn-warning fw-semibold px-4">
+                  Save Course
+                </button>
+
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

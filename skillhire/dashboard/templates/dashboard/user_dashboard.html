@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container my-4">
+
+  <!-- HEADER (FADE IN) -->
+  <div class="mb-4 fade show">
+    <h3 class="fw-bold">📊 Dashboard</h3>
+    <p class="text-muted small mb-0">
+      Track your job applications and activities
+    </p>
+  </div>
+
+  <!-- APPLIED JOBS -->
+  <div class="card border-0 shadow-sm mb-5 fade show">
+
+    <div class="card-header bg-white border-0">
+      <h6 class="fw-semibold mb-0">💼 Applied Jobs</h6>
+    </div>
+
+    <div class="card-body p-0">
+
+      {% for app in apps %}
+        <div class="d-flex justify-content-between align-items-center
+                    px-4 py-3 border-bottom
+                    transition shadow-sm">
+
+          <div>
+            <h6 class="mb-1 fw-semibold">{{ app.job.title }}</h6>
+            <small class="text-muted">Resume submitted</small>
+          </div>
+
+          <div>
+            <a href="{{ app.resume.url }}"
+               target="_blank"
+               class="btn btn-sm btn-outline-primary">
+              View Resume
+            </a>
+          </div>
+
+        </div>
+      {% empty %}
+        <div class="p-4 text-center text-muted">
+          No applications yet
+        </div>
+      {% endfor %}
+
+    </div>
+  </div>
+
+  <!-- ACTIVITY + NOTIFICATIONS -->
+  <div class="row g-4 mb-5">
+
+    <!-- ACTIVITY -->
+    <div class="col-md-6 fade show">
+      <div class="card border-0 shadow-sm h-100">
+
+        <div class="card-header bg-white border-0">
+          <h6 class="fw-semibold mb-0">🕒 Recent Activity</h6>
+        </div>
+
+        <div class="card-body">
+          <ul class="list-group list-group-flush small">
+            <li class="list-group-item">✅ Applied for a job</li>
+            <li class="list-group-item">📄 Resume uploaded</li>
+            <li class="list-group-item">👀 Viewed job</li>
+            <li class="list-group-item">⭐ Saved course</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="col-md-6 fade show">
+      <div class="card border-0 shadow-sm h-100">
+
+        <div class="card-header bg-white border-0">
+          <h6 class="fw-semibold mb-0">🔔 Notifications</h6>
+        </div>
+
+        <div class="card-body">
+          <div class="alert alert-success alert-dismissible fade show small">
+            Resume viewed by recruiter
+            <button class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+
+          <div class="alert alert-warning fade show small">
+            New job matching your profile
+          </div>
+
+          <div class="alert alert-info fade show small mb-0">
+            New course available
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <div class="row g-4 mb-5">
+
+    <div class="col-md-4 fade show">
+      <div class="card border-0 shadow-sm text-center h-100">
+        <div class="card-body">
+          <h6 class="fw-bold">🔍 Browse Jobs</h6>
+          <p class="small text-muted">Explore listings</p>
+          <a href="/jobs/" class="btn btn-warning btn-sm fw-semibold">
+            View Jobs
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 fade show">
+      <div class="card border-0 shadow-sm text-center h-100">
+        <div class="card-body">
+          <h6 class="fw-bold">🎓 Courses</h6>
+          <p class="small text-muted">Upgrade skills</p>
+          <a href="/courses/" class="btn btn-outline-primary btn-sm fw-semibold">
+            Browse Courses
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 fade show">
+      <div class="card border-0 shadow-sm text-center h-100">
+        <div class="card-body">
+          <h6 class="fw-bold">👤 Profile</h6>
+          <p class="small text-muted">Update resume</p>
+          <a href="/accounts/profile/"
+             class="btn btn-outline-secondary btn-sm fw-semibold">
+            Profile
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PROFILE COMPLETION (ANIMATED BAR) -->
+  <div class="card border-0 shadow-sm mb-5 fade show">
+    <div class="card-body">
+      <h6 class="fw-semibold mb-2">📈 Profile Completion</h6>
+
+      <div class="progress">
+        <div class="progress-bar progress-bar-striped
+                    progress-bar-animated bg-success"
+             style="width: 80%">
+          80%
+        </div>
+      </div>
+
+      <p class="small text-muted mt-2 mb-0">
+        Complete profile to improve visibility
+      </p>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

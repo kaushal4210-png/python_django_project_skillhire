@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- FULL PAGE BACKGROUND -->
+<div class="min-vh-100 d-flex align-items-center justify-content-center"
+     style="
+       background:
+       radial-gradient(1200px 600px at 10% 10%, rgba(56,189,248,0.12), transparent 40%),
+       radial-gradient(800px 500px at 90% 20%, rgba(168,85,247,0.12), transparent 40%),
+       linear-gradient(135deg, #020617, #0b1220, #020617);
+     ">
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-9 col-lg-7">
+
+        <!-- CONFIRM DELETE CARD -->
+        <div class="card border-0 shadow-lg">
+
+          <!-- HEADER -->
+          <div class="card-header bg-danger text-white py-3">
+            <h4 class="mb-0 fw-bold text-center">
+              ⚠️ Delete Course Confirmation
+            </h4>
+          </div>
+
+          <!-- BODY -->
+          <div class="card-body p-4 text-center">
+
+            <p class="fs-5 mb-2">
+              You are about to permanently delete this course.
+            </p>
+
+            <!-- COURSE PREVIEW -->
+            <div class="alert alert-light border fw-semibold text-dark my-4">
+              {{ course.title }}
+            </div>
+
+            <!-- IMPACT -->
+            <div class="alert alert-warning text-start small">
+              <strong>This action will:</strong>
+              <ul class="mb-0 mt-2">
+                <li>Remove the course from public listings</li>
+                <li>Cancel all active enrollments</li>
+                <li>Cannot be undone</li>
+              </ul>
+            </div>
+
+            <!-- HELPER NOTE -->
+            <div class="alert alert-secondary small">
+              💡 Tip: You can edit the course instead of deleting it.
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="d-flex justify-content-center gap-3 mt-4">
+
+              <a href="/courses/delete/{{ course.id }}/confirm/"
+                 class="btn btn-danger fw-semibold px-4">
+                Yes, Delete Course
+              </a>
+
+              <a href="/courses/"
+                 class="btn btn-outline-secondary px-4">
+                Cancel
+              </a>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

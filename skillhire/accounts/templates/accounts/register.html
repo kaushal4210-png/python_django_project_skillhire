@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- FULL PAGE BACKGROUND -->
+<div class="w-100 d-flex align-items-center justify-content-center"
+     style="min-height:60vh; center/cover no-repeat;">
+
+
+  <div class="w-100 d-flex align-items-center justify-content-center"
+     style="min-height:60vh;  center/cover no-repeat;">
+
+      <!-- CARD WITH ANIMATION -->
+      <div class="card shadow-lg border-0 mt-4 animate-card">
+        <div class="card-body p-4">
+
+          <h3 class="text-center fw-bold mb-4 text-dark">
+            Create Your <span class="text-warning">SkillHire</span> Account
+          </h3>
+
+          <form method="post">
+            {% csrf_token %}
+
+            <!-- FORM FIELDS (UNCHANGED) -->
+            <div class="mb-3">
+              {{ form.as_p }}
+            </div>
+
+            <div class="d-grid">
+              <button type="submit"
+                      class="btn btn-warning fw-semibold">
+                Create Account
+              </button>
+            </div>
+          </form>
+
+          <hr class="my-4">
+
+          <p class="text-center small text-muted mb-0">
+            Already have an account?
+            <a href="{% url 'login' %}"
+               class="text-warning fw-semibold text-decoration-none">
+              Login here
+            </a>
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SIMPLE ANIMATION -->
+<style>
+@keyframes fadeInBg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-card {
+  animation: slideUp 0.8s ease-in-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(25px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+</style>
+
+{% endblock %}
